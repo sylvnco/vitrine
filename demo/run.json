@@ -1,0 +1,81 @@
+{
+  "about": "The example run shown in the app and replayed by demo mode. Raw outputs of one Vitrine run on 2026-12-22 (fal.ai), copied from the API responses. The product is synthetic: the source photo was itself generated to look like an ordinary phone shot. Readings marked as transcriptions were typed by hand from the shipped files; demo mode answers only for the files listed here and gives no verdict on any other image.",
+  "date": "2026-12-22",
+  "source": { "url": "/demo/honey-source.jpg" },
+  "analyze": {
+    "model": "google/gemini-3.8-flash via openrouter/router/vision",
+    "product": {
+      "name": "Rucher des Combes Chestnut Honey",
+      "category": "food",
+      "description": "Hexagonal clear glass jar filled with dark amber honey, sealed with a flat glossy black metal lid. An off-white rectangular paper label on the front features a thin line border, a small bee illustration, and French text centered in classic serif font.",
+      "visibleText": ["RUCHER DES COMBES", "Miel de", "Châtaignier", "Récolté en Ardèche", "250 g"],
+      "colors": ["#7d2b12", "#1d1d1f", "#f2f0e6"],
+      "transparent": true
+    },
+    "cost": 0.007542
+  },
+  "photo": {
+    "model": "google/nano-banana-3/edit",
+    "url": "/demo/honey-counter.jpg",
+    "scene": "Shop counter",
+    "formatId": "4:5",
+    "width": 1817,
+    "height": 2272,
+    "cost": 0.084599202
+  },
+  "check": {
+    "cost": 0.0044,
+    "read": ["RUCHER DES COMBES", "Miel de", "Châtaignier", "Récolté en Ardèche", "250 g"],
+    "readNote": "The raw reading of this check was not kept. These lines are a transcription of the shipped photo made by hand; the verdict shown in the app is computed from them by src/lib/fidelity.ts, like any other."
+  },
+  "clip": {
+    "model": "heygen/heygen-video/image-to-video",
+    "url": "/demo/honey-counter-push.mp4",
+    "motion": "Push in",
+    "quality": "Draft",
+    "estimate": 0.175,
+    "framesNote": "Transcribed by hand from the five stills the app grabs (768×960, the clip's own size). The clip itself is an unedited model output.",
+    "frames": [
+      {
+        "t": 0,
+        "read": ["RUCHER DES COMBES", "Miel de", "Châtaignier", "Récolté en Ardèche", "250 g"],
+        "note": "The weight is small and soft at this size; the 5 is smeared but reads as 250 g."
+      },
+      {
+        "t": 1.25,
+        "read": ["RUCHER DES COMBES", "Miel de", "Châtaignier", "Récolté en Ardèche", "250 g"]
+      },
+      {
+        "t": 2.5,
+        "read": ["RUCHER DES COMBES", "Miel de", "Châtaignier", "Récolté en Ardèche", "250 g"],
+        "note": "The 5 of the weight is smeared again; still reads as 250 g."
+      },
+      {
+        "t": 3.75,
+        "read": ["RUCHER DES COMBES", "Miel de", "Châtaignier", "Récolté en Ardèche", "250 g"]
+      },
+      {
+        "t": 5,
+        "read": ["RUCHER DES COMBES", "Miel de", "Châtaignier", "Récolté en Ardèche", "250 g"],
+        "note": "The push-in ends with the label against the left edge of the frame: the R of RUCHER and the C of Châtaignier touch the edge but are whole."
+      }
+    ]
+  },
+  "retouched": {
+    "url": "/demo/honey-counter-retouched.jpg",
+    "read": ["RUCHER DES COMBES", "Miel de", "Chataignier", "Récolté en Ardèche", "250 g"],
+    "note": "Demo: the circumflex of “Châtaignier” erased by hand, to show a defect. Not a model output."
+  },
+  "retouchedClip": {
+    "url": "/demo/honey-counter-push-retouched.mp4",
+    "note": "Demo: the circumflex of “Châtaignier” erased by hand from 3 s, to show a drift. Not a model output.",
+    "framesNote": "Transcribed by hand from the five stills the app grabs.",
+    "frames": [
+      { "t": 0, "read": ["RUCHER DES COMBES", "Miel de", "Châtaignier", "Récolté en Ardèche", "250 g"] },
+      { "t": 1.25, "read": ["RUCHER DES COMBES", "Miel de", "Châtaignier", "Récolté en Ardèche", "250 g"] },
+      { "t": 2.5, "read": ["RUCHER DES COMBES", "Miel de", "Châtaignier", "Récolté en Ardèche", "250 g"] },
+      { "t": 3.75, "read": ["RUCHER DES COMBES", "Miel de", "Chataignier", "Récolté en Ardèche", "250 g"] },
+      { "t": 5, "read": ["RUCHER DES COMBES", "Miel de", "Chataignier", "Récolté en Ardèche", "250 g"] }
+    ]
+  }
+}
